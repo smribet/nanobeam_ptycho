@@ -79,7 +79,7 @@ python reconstruct_quantem.py --scan 26 --seeds 10 11 12 --iters 200 --probe-fro
 # ... unbinned, on the central 256 x 256 positions (Fig. S10)
 python reconstruct_quantem.py --scan 26 --seeds 0 1 --bin 1 --iters 200 --snapshot-every 50 \
     --crop 128 384 128 384 --out DIR
-# an independent mixed-state ePIE on the recorded counts
+# our own mixed-state ePIE, written in PyTorch for the revision, on the recorded counts
 python epie_independent.py --scan 26 --seeds 0 1 2 3 --iters 200
 # PtyRAD (add --cosine for the cosine-annealed step size)
 python run_ptyrad.py --scan 26 --seeds 0 1 2 3 --iters 100 --flipT 0 0 0 --rot 169.14

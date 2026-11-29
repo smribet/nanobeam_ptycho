@@ -148,7 +148,7 @@ physical 2.8 nm film (realisation 10, "R0"), plus:
 | `film_legacy_s1{1,2}_*` | two more realisations of the folded film | Fig. S18b |
 | `mm_{ms,msfp,mssrc,msfoc,msall}_{known,blind_pe}_*` | combined model mismatches at 2×10⁵ e/Å²: phonons, source size, focal spread, all three, and a probe refined from a wrong start | Fig. S13c, Table S1 |
 | `mixfix_{ms,msfp}_1e5` | four-mode mixed-state object | Fig. S12 |
-| `single111_*`, `scale*_bare_*`, `pair_*` | the [111] particle alone at three sizes, the sample scaled, and the [111] particle with its neighbors added one at a time | Figs. S14, S15 |
+| `single111_*`, `pair_*` | the [111] particle alone at three sizes, and the [111] particle with its neighbors added one at a time | Figs. S14, S15 |
 | `init_{truth,reversed,shifted}_*`, `show_init_*` | starts from the ground truth and its gauge transforms | Figs. S16, S17 |
 | `dw_thick_{ss,ms}_c{10,28,50,100,200}_*`, `show_thick_*` | film thickness series in Å, scored with the film's slowly varying phase divided out | Figs. S18a, S19 |
 | `samp_*` | detector binning, cropping to 192 px, and a doubled field of view | Table S2 |
@@ -159,8 +159,8 @@ physical 2.8 nm film (realisation 10, "R0"), plus:
 (0.6 rad rms across the 3 mrad aperture). The one exception in Table S3 is the noiseless
 regular-grid row, `grid_blind_bare_inf`, which starts from a 20 Å defocus error. `show_*`
 sweeps re-run chosen seeds of a sweep with the reconstructed object, snapshots, or probe
-stored, for the figures that display them. `forward_data/*/meta.json` records the
-parameters of each multislice forward dataset.
+stored, for the figures that display them. `revision_jobs.py` holds the exact command
+that made each multislice forward dataset and ran each sweep.
 
 `ss_carbon_complex_inf` doubles as the reference sweep: its `runs/_reference.npz` supplies
 the ground truth, the seven region masks, and each region's lattice basis to every figure.
@@ -175,23 +175,24 @@ each revision sweep carries its own. Two directories in `outputs/` are not sweep
 The raw datasets are far too large to version: the multislice output alone is 6.4 GB for
 the submitted version and 10 GB for the revision, and the reconstructions add several GB
 more. Committed instead is everything the figures and the reported statistics are computed
-from.
+from. For the revision's sweeps that is exactly the set of files the figure and table
+scripts above read, checked by running them all in a clean checkout of this repository.
 
 | kept | |
 |---|---|
 | `summary.csv` | one row per (run, region): final polarity, offset, correlation, error |
-| `drift.csv` | the same per-region metrics at every 20th iteration, which is what the sparklines and offset trails plot |
-| `boundaries.csv` | twin-boundary registry error and sign flips |
-| `sweep.log` | the run's console output, captured by redirecting `run_sweep.py`: geometry, per-seed timings, and polarity flips |
+| `drift.csv` | the same per-region metrics at every 20th iteration, which is what the sparklines and offset trails plot; in the revision, only for the sweeps whose drift a figure plots |
+| `boundaries.csv` | twin-boundary registry error and sign flips (submitted version only) |
+| `sweep.log` | the run's console output, captured by redirecting `run_sweep.py`: geometry, per-seed timings, and polarity flips (submitted version only) |
 | `runs/*.npz` | **only** the reconstructions the paper's figures display |
 | `runs/_reference.npz` | ground truth, region masks, lattice bases |
 
 | left out | why |
 |---|---|
-| the multislice exit waves | `forward_data/*/meta.json` records the parameters that produced them |
+| the multislice exit waves | `forward_data/*/meta.json` (submitted version) and `revision_jobs.py` (revision) record the parameters that produced them |
 | most `runs/*.npz` | every metric derived from them is in `summary.csv` and `drift.csv` |
 | the per-part outputs in `parts/` | merged into the sweep's CSVs, except the gauge search's candidate tables |
-| the superseded sweeps | for the submitted version, an early free-standing pass, a 30 kV comparison, and two first-pass sweeps. For the revision, the thickness series scored without dividing out the film's phase, blind runs from a 20 Å defocus error, the first mixed-object runs before each mode's global phase was fixed, the noiseless repeats of the particle and seeded series, and the reconstructions shown only in the response to the reviewers |
+| the superseded sweeps | for the submitted version, an early free-standing pass, a 30 kV comparison, and two first-pass sweeps. For the revision, the thickness series scored without dividing out the film's phase, blind runs from a 20 Å defocus error, the first mixed-object runs before each mode's global phase was fixed, the noiseless repeats of the particle and seeded series, the scaled-sample series, and the reconstructions shown only in the response to the reviewers |
 
 The revision's run files are trimmed copies holding only the arrays the figures read, with
 float arrays above 1 MB stored as float16 (`fig_inputs.py manifest` logs what each figure

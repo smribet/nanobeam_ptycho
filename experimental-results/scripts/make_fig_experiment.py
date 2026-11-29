@@ -187,15 +187,17 @@ def fig_fov(phases, rdir):
     save(fig, "fig_resp_haadf_fov")
 
 
-def scalebar(ax, sampling, length_A, label, color="w"):
-    """A bar of `length_A` in the lower right of an image axis whose pixels are `sampling` A."""
+def scalebar(ax, sampling, length_A, label=None, color="w"):
+    """A bar of `length_A` in the lower right of an image axis whose pixels are `sampling` A,
+    labelled with `label` unless it is None (the caption then gives the length)."""
     x0, x1 = sorted(ax.get_xlim()); y0, y1 = sorted(ax.get_ylim())
     w, h = x1 - x0, y1 - y0
     n = length_A / sampling
     xs, ys = x1 - 0.06 * w - n, y1 - 0.07 * h       # images are drawn with y down
     ax.add_patch(plt.Rectangle((xs, ys), n, 0.025 * h, color=color, zorder=5))
-    ax.text(xs + n / 2, ys - 0.015 * h, label, color=color, ha="center", va="bottom",
-            fontsize=6.5, zorder=5)
+    if label is not None:
+        ax.text(xs + n / 2, ys - 0.015 * h, label, color=color, ha="center", va="bottom",
+                fontsize=6.5, zorder=5)
 
 
 def lattice(ph, s, lo=0.05, hi=0.8):
@@ -249,7 +251,7 @@ def fig_overlay(phases, rdir):
                                      fill=False, ec=c, lw=1.0))
             ax.set_xticks([]); ax.set_yticks([])
             if col == 0:
-                scalebar(ax, s, 100.0, "10 nm")
+                scalebar(ax, s, 100.0)          # 10 nm, given in the caption
             ax.set_title(f"{ANGLES[scan]:g} mrad, seed {sd}")
             letter(ax)
             col += 1
@@ -263,7 +265,7 @@ def fig_overlay(phases, rdir):
                 sp.set_color(c); sp.set_linewidth(2)
             ax.set_xticks([]); ax.set_yticks([])
             if col == 0:
-                scalebar(ax, s, 20.0, "2 nm")
+                scalebar(ax, s, 20.0)           # 2 nm, given in the caption
             letter(ax)
             col += 1
     save(fig, "fig_resp_fig3_overlay")

@@ -24,8 +24,9 @@ The revised version (Ultramicroscopy, minor revision) adds:
   particles and their neighbors, of the film thickness, of the detector sampling and the
   scan geometry, of starts from the ground truth, and of dynamical scattering in thick
   crystals;
-- the experimental datasets reconstructed again with quantEM, an independent ePIE, and
-  PtyRAD, and compared after removing any global shift.
+- the experimental datasets reconstructed again with quantEM, our own PyTorch mixed-state
+  ePIE (`experimental-results/scripts/epie_independent.py`), and PtyRAD, and compared after
+  removing any global shift.
 
 The submitted version's sweeps are kept, as its record and as the folded-film comparison of
 Fig. S18b, and its figures are in the history of this repository (commit `667bbeb`).
