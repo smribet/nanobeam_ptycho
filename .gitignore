@@ -19,3 +19,17 @@ venv/
 
 # low-resolution previews written alongside the figure PDFs
 *_preview.jpg
+
+# kept local: only what the paper's figure and table scripts read is committed (see the
+# READMEs). Files already tracked under these patterns stay tracked; a new one needs
+# `git add -f`.
+simulated-results/outputs/rev/
+simulated-results/figures/revision_*
+experimental-results/outputs/*.npz
+
+# exploratory scripts
+shrink_pdf.py
+experimental-results/scripts/crop_*
+experimental-results/scripts/make_fig_e1.py
+simulated-results/scripts/revision_results.py
+simulated-results/scripts/start_q6*.sh
